@@ -7,6 +7,8 @@ The aim of this project is to create code that generates various effects for col
 
 For this project, we used five different images, two images of humans, an image of a cat, two images of cars and an image of a landscape. 
 
+## Effects:
+
 ### Effect 1:
 
 This algorithm is only compatible with grayscale images and RGB images. The goal of the algorithm is to take in an input image, say $I$, and output the cartoon image of $I$.  The function, cartoon, that converts the image, be it RGB image or grayscale image, works as follows: it reads in an image, a threshold value and a relative intensity difference value. The input image is converted to a double image to avoid overflow. The image is then filtered using the Gaussian filter to smooth/blur the image using a standard deviation of 5 and saved as a new image. This new image is then set to equal the division of $I$ by the new image. This is done to obtain an image with coloured edges. (). The indices in the new image are found, where the threshold value is greater than the pixel values in the new image. Another new image is created with the same dimensions and values as the input image. This image is going to be the cartoon image. At the indices (indices found earlier) of this new image, set it to $im(ind).*mult(ind)$, to create the final cartoon image, $c_img$. 
